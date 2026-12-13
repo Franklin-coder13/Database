@@ -6,11 +6,11 @@ const userRouter= require("./route/userRouter")
 const productRouter= require("./route/productRouter")
 
 const compass_string = "mongodb://localhost:27017/Cohort8_db"
-const atlas_string = "mongodb+srv://uzomaelu13_db_user:dreamchase@cluster0.7cyxmk7.mongodb.net/"
+const atlas_string = "mongodb+srv://uzomaelu13_db_user:dreamchase@cluster0.7cyxmk7.mongodb.net/introbackendDB"
 
-mongoose.connect(compass_string)
+mongoose.connect(process.env.MONGO_URI)
     .then(() => console.log("MongoDB connected"))
-     .catch(err => console.error("connection Error: ", err));
+     .catch(err => console.error("connection Error: ", err));                                 
 
 const app = express()
 const port = 5555
